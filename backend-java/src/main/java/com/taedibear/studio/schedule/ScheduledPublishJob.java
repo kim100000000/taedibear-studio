@@ -28,9 +28,6 @@ public class ScheduledPublishJob {
 	// retryCount < 3 인 건만 재시도 (docs/04_DB설계서.md scheduled_posts.retry_count)
 	private static final int MAX_RETRY_COUNT = 3;
 
-	// TODO(Meta API 연동 전 임시 처리, 8단계에서 제거): 실제 Meta 발행 전까지 instagram_post_id 자리만 채워둠.
-	private static final String PLACEHOLDER_INSTAGRAM_POST_ID = "TODO-META-NOT-CONNECTED";
-
 	private final ScheduledPostRepository scheduledPostRepository;
 	private final PostRepository postRepository;
 	private final InstagramAccountRepository instagramAccountRepository;
@@ -100,10 +97,6 @@ public class ScheduledPublishJob {
 	}
 
 	private String publish(Post post, InstagramAccount account) {
-		// TODO(Meta API 연동 전 임시 처리, 8단계에서 교체): Meta 앱 심사가 끝나면 아래 한 줄로 교체.
-		// return instagramPublishService.publishForSchedule(post, account);
-		log.info("[Cron] (TODO) Meta API 미연동 - 실제 발행 대신 placeholder 처리. postId={}, igUserId={}",
-				post.getId(), account.getInstagramUserId());
-		return PLACEHOLDER_INSTAGRAM_POST_ID;
+		return instagramPublishService.publishForSchedule(post, account);
 	}
 }
